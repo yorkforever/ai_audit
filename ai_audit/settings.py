@@ -30,19 +30,19 @@ INSTALLED_APPS = [
     # 第三方
     'django_htmx',
 
-    # 业务 app（按 MVP 清单 §2.2 的目录结构，随阶段推进逐步启用）
-    # 'core',
-    # 'clients',
-    # 'persons',
-    # 'engagements',
-    # 'standards',
-    # 'mapping',
-    # 'tb',
-    # 'vouchers',
-    # 'templates_wp',
-    # 'templates_rpt',
-    # 'adjustments',
-    # 'excel_io',
+    # 业务 app (阶段 1 起全部启用)
+    'core',
+    'clients',
+    'persons',
+    'standards',         # 被其他 app 依赖，要放前面
+    'mapping',
+    'engagements',
+    'tb',
+    'vouchers',
+    'adjustments',
+    'templates_wp',
+    'templates_rpt',
+    'excel_io',
 ]
 
 MIDDLEWARE = [
@@ -54,6 +54,9 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'django_htmx.middleware.HtmxMiddleware',
+
+    # 本阶段新增：统一业务异常处理
+    'core.middleware.ErrorCodeMiddleware',
 ]
 
 ROOT_URLCONF = 'ai_audit.urls'
