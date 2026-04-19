@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ module_name }} · AI Audit{% endblock %}
+
+{% block breadcrumb %}
+  <nav class="text-sm text-gray-500 mb-6">
+    <a href="{% url 'home' %}" class="hover:text-indigo-600">首页</a>
+    <span class="mx-2">/</span>
+    <span class="text-gray-700">{{ module_name }}</span>
+  </nav>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+
+  <!-- 标题区 -->
+  <div class="flex items-center gap-4 mb-8">
+    <div class="flex-shrink-0 w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center">
+      <span class="text-2xl">{{ module_icon|default:"📁" }}</span>
+    </div>
+    <div>
+      <h1 class="text-2xl font-bold text-gray-900">{{ module_name }}</h1>
+      <p class="text-sm text-gray-500 mt-1">{{ module_tagline }}</p>
+    </div>
+  </div>
+
+  <!-- 状态徽章 -->
+  <div class="inline-flex items-center gap-2 px-3 py-1 bg-amber-50 border border-amber-200 rounded-full text-sm text-amber-700 mb-6">
+    <span>🚧</span>
+    <span>即将上线</span>
+    <span class="text-amber-400">·</span>
+    <span>预计 {{ eta }} 实装</span>
+  </div>
+
+  <!-- 功能预览卡片 -->
+  <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6 mb-6">
+    <h2 class="text-sm font-semibold text-gray-900 mb-4">本模块将提供</h2>
+    <ul class="space-y-2">
+      {% for feature in features %}
+        <li class="flex items-start gap-3 text-sm text-gray-700">
+          <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  clip-rule="evenodd"/>
+          </svg>
+          <span>{{ feature }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <!-- 当前可用提示 -->
+  {% if admin_hint %}
+    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 text-sm text-blue-800">
+      <strong>💡 提示：</strong>{{ admin_hint }}
+      <a href="{% url 'admin:index' %}" class="underline hover:text-blue-600">打开 Django Admin</a>
+    </div>
+  {% endif %}
+
+  <!-- 返回链接 -->
+  <div class="mt-8">
+    <a href="{% url 'home' %}" class="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-indigo-600">
+      ← 返回首页
+    </a>
+  </div>
+
+</div>
+{% endblock %}

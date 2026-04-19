@@ -1,0 +1,57 @@
+{% load static %}
+<nav class="bg-white border-b border-gray-200 shadow-sm sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-16">
+      <!-- 左侧：Logo + 主导航 -->
+      <div class="flex items-center">
+        <a href="{% url 'home' %}" class="flex items-center gap-2 text-gray-900 hover:text-indigo-600">
+          <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+          <span class="font-bold text-lg">AI Audit</span>
+          <span class="text-xs text-gray-500">智能审计</span>
+        </a>
+
+        <div class="hidden md:flex md:ml-10 md:space-x-6">
+          <a href="{% url 'clients:list' %}"
+             class="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-700 hover:text-indigo-600 hover:border-b-2 hover:border-indigo-500">
+            客户档案
+          </a>
+          <a href="{% url 'persons:list' %}"
+             class="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-700 hover:text-indigo-600 hover:border-b-2 hover:border-indigo-500">
+            人员花名册
+          </a>
+          <a href="{% url 'engagements:list' %}"
+             class="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-700 hover:text-indigo-600 hover:border-b-2 hover:border-indigo-500">
+            审计项目
+          </a>
+          <a href="{% url 'templates_hub:index' %}"
+             class="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-700 hover:text-indigo-600 hover:border-b-2 hover:border-indigo-500">
+            模板库
+          </a>
+        </div>
+      </div>
+
+      <!-- 右侧：用户菜单 -->
+      <div class="flex items-center gap-4">
+        {% if user.is_authenticated %}
+          <a href="{% url 'admin:index' %}" class="text-sm text-gray-600 hover:text-indigo-600">
+            <span title="Django Admin">⚙️</span>
+          </a>
+          <span class="text-sm text-gray-700">{{ user.username }}</span>
+          <form method="post" action="{% url 'logout' %}" class="inline">
+            {% csrf_token %}
+            <button type="submit" class="text-sm text-gray-600 hover:text-red-600">
+              登出
+            </button>
+          </form>
+        {% else %}
+          <a href="{% url 'login' %}" class="text-sm text-indigo-600 hover:text-indigo-800">
+            登录
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</nav>

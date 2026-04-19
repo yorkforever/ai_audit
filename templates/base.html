@@ -1,0 +1,48 @@
+{% load static %}<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}AI Audit 智能审计{% endblock %}</title>
+
+  {# Tailwind CSS - 用 Play CDN (开发阶段方案，阶段 9 Demo 前切本地构建) #}
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  {# HTMX 与 Alpine.js（后续阶段使用） #}
+  {# <script defer src="{% static 'vendor/alpine.min.js' %}"></script> #}
+  {# <script src="{% static 'vendor/htmx.min.js' %}"></script> #}
+
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900 antialiased">
+
+  {% include 'partials/_nav.html' %}
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    {% block breadcrumb %}{% endblock %}
+
+    {% if messages %}
+      <div class="mb-6 space-y-2">
+        {% for message in messages %}
+          <div class="rounded-md border p-4
+                      {% if message.tags == 'error' %}bg-red-50 border-red-200 text-red-700
+                      {% elif message.tags == 'warning' %}bg-amber-50 border-amber-200 text-amber-700
+                      {% elif message.tags == 'success' %}bg-green-50 border-green-200 text-green-700
+                      {% else %}bg-blue-50 border-blue-200 text-blue-700{% endif %}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="mt-16 border-t border-gray-200 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-xs text-gray-500 text-center">
+      AI Audit · 智能审计 · MVP 开发阶段
+    </div>
+  </footer>
+
+</body>
+</html>

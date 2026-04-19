@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block title %}首页 · AI Audit{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+
+  <!-- 欢迎区 -->
+  <div class="bg-gradient-to-br from-indigo-500 to-indigo-700 text-white rounded-2xl p-8 mb-8 shadow-lg">
+    <h1 class="text-3xl font-bold mb-2">
+      欢迎回来，{{ user.username }}
+    </h1>
+    <p class="text-indigo-100 text-sm">
+      今天是 {{ today|date:"Y 年 m 月 d 日 l" }}
+    </p>
+  </div>
+
+  <!-- 快捷入口（4 个大按钮） -->
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+    <a href="{% url 'clients:list' %}"
+       class="group bg-white border border-gray-200 rounded-xl p-6 hover:border-indigo-500 hover:shadow-md transition">
+      <div class="text-3xl mb-2">📁</div>
+      <h3 class="font-semibold text-gray-900 group-hover:text-indigo-600">客户档案</h3>
+      <p class="text-xs text-gray-500 mt-1">维护客户主数据</p>
+    </a>
+
+    <a href="{% url 'persons:list' %}"
+       class="group bg-white border border-gray-200 rounded-xl p-6 hover:border-indigo-500 hover:shadow-md transition">
+      <div class="text-3xl mb-2">👥</div>
+      <h3 class="font-semibold text-gray-900 group-hover:text-indigo-600">人员花名册</h3>
+      <p class="text-xs text-gray-500 mt-1">事务所员工花名册</p>
+    </a>
+
+    <a href="{% url 'engagements:list' %}"
+       class="group bg-white border border-gray-200 rounded-xl p-6 hover:border-indigo-500 hover:shadow-md transition">
+      <div class="text-3xl mb-2">📊</div>
+      <h3 class="font-semibold text-gray-900 group-hover:text-indigo-600">审计项目</h3>
+      <p class="text-xs text-gray-500 mt-1">项目立项与作业</p>
+    </a>
+
+    <a href="{% url 'templates_hub:index' %}"
+       class="group bg-white border border-gray-200 rounded-xl p-6 hover:border-indigo-500 hover:shadow-md transition">
+      <div class="text-3xl mb-2">📋</div>
+      <h3 class="font-semibold text-gray-900 group-hover:text-indigo-600">模板库</h3>
+      <p class="text-xs text-gray-500 mt-1">底稿与报告模板</p>
+    </a>
+  </div>
+
+  <!-- 开发状态提示 -->
+  {% if debug %}
+    <div class="bg-amber-50 border border-amber-200 rounded-xl p-5 mb-6">
+      <h3 class="text-sm font-semibold text-amber-900 mb-2">💡 MVP 开发状态</h3>
+      <p class="text-sm text-amber-800 mb-3">
+        当前处于 MVP 开发阶段，各模块按路线图逐步实装。
+      </p>
+      <div class="space-y-1 text-xs text-amber-700">
+        <div>✅ 阶段 0：基础设施搭建</div>
+        <div>✅ 阶段 1 第 1 段：数据模型定稿</div>
+        <div>🔨 阶段 1 第 2 段：导航骨架（当前）</div>
+        <div>⏳ 阶段 1 第 3 段：客户/人员/项目 CRUD</div>
+        <div>⏳ 阶段 2：6 张风险评估卡片</div>
+        <div>⏳ 阶段 3：TB 上传与映射引擎</div>
+        <div>⏳ 阶段 4：明细账上传</div>
+        <div>⏳ 阶段 5：底稿模板与批量生成</div>
+        <div>⏳ 阶段 6：底稿回传 + AJE 提取 + 试算平衡表</div>
+        <div>⏳ 阶段 7：报告模板与 Word 生成</div>
+        <div>⏳ 阶段 8：跨项目克隆</div>
+        <div>⏳ 阶段 9：Demo 打磨与视觉升级</div>
+      </div>
+    </div>
+  {% endif %}
+
+  <!-- 快速说明 -->
+  <div class="bg-white border border-gray-200 rounded-xl p-6 text-sm text-gray-700">
+    <h3 class="font-semibold text-gray-900 mb-3">关于 AI Audit</h3>
+    <p class="leading-relaxed">
+      AI Audit 是面向中国 CPA 事务所的智能审计作业平台。MVP 阶段聚焦于 TB 解析、科目映射、底稿自动填充、AJE 提取、审计报告生成等核心能力，
+      把审计师从"数据清洗与底稿搬运"中解放出来，让他们专注于判断与结论。
+    </p>
+  </div>
+
+</div>
+{% endblock %}
